@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vaulte">
+<meta name="theme-color" content="#0a0a0a">
+<title>Vaulte</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;height:-webkit-fill-available}body{height:100%;height:-webkit-fill-available;background:#0a0a0a;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}@media(max-width:430px){body{display:flex;flex-direction:column;background:#0d0d0d;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.phone{display:none!important}.pwa-screen{display:flex!important}}@media(min-width:431px){body{display:flex;justify-content:center;align-items:flex-start;padding:32px 16px;background:#050505}}
+.phone{width:390px;min-height:844px;background:#0a0a0a;border-radius:50px;overflow:hidden;border:1px solid #2a2a2a;position:relative;display:flex;flex-direction:column}
+.notch{width:100%;display:flex;justify-content:center;padding:14px 0 0;flex-shrink:0}
+.notch-pill{width:120px;height:34px;background:#1a1a1a;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.cam{width:12px;height:12px;border-radius:50%;background:#111;border:1px solid #333}
+.screen{background:#0d0d0d;margin:10px 14px 14px;border-radius:36px;overflow:hidden;flex:1;display:flex;flex-direction:column}
+.page{display:none;flex-direction:column;flex:1;min-height:0}
+.page.active{display:flex}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 6px;flex-shrink:0}
+.st{color:#fff;font-size:15px;font-weight:500}
+.si{display:flex;gap:6px;align-items:center}
+.sig{display:flex;gap:2px;align-items:flex-end}
+.sig i{background:#fff;border-radius:1px;width:3px;display:block}
+.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:10px}.sig i:nth-child(4){height:13px}
+.bat{width:22px;height:11px;border:1.5px solid #fff;border-radius:3px;position:relative}
+.bat::after{content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:3px;height:6px;background:#fff;border-radius:0 2px 2px 0}
+.bat-fill{position:absolute;left:2px;top:2px;bottom:2px;width:13px;background:#fff;border-radius:1px}
+.scroll-body{flex:1;overflow-y:auto;padding:0 18px 18px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch}
+.scroll-body::-webkit-scrollbar{display:none}
+.ph{padding:8px 18px 4px;display:flex;justify-content:space-between;align-items:flex-end;flex-shrink:0}
+.pt{color:#fff;font-size:26px;font-weight:600;letter-spacing:-0.02em}
+.pd{color:#555;font-size:12px;letter-spacing:0.06em;text-transform:uppercase}
+.lbl{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.card{background:#161616;border-radius:18px;padding:16px 18px;border:0.5px solid #1e1e1e}
+.card-sm{background:#161616;border-radius:14px;padding:14px 16px;border:0.5px solid #1e1e1e}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column;gap:10px}
+.greet-block{padding:16px 18px 4px}
+.greet-name{color:#fff;font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1}
+.greet-sub{color:#555;font-size:14px;margin-top:6px}
+.stat-lbl{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.stat-val{font-size:24px;font-weight:600;color:#fff;letter-spacing:-0.02em;line-height:1}
+.stat-sub{font-size:12px;color:#444;margin-top:4px}
+.pbar{height:3px;background:#222;border-radius:2px;overflow:hidden;margin-top:10px}
+.pfill{height:100%;background:#fff;border-radius:2px}
+.ev-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ev-dot.w{background:#fff}.ev-dot.g{background:#3a3a3a}
+.ev-name{color:#fff;font-size:14px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-time{color:#555;font-size:12px;margin-top:2px}
+.ev-tag{font-size:11px;color:#555;border:0.5px solid #2a2a2a;border-radius:7px;padding:3px 9px;white-space:nowrap;flex-shrink:0}
+.tile{background:#161616;border-radius:16px;padding:16px;border:0.5px solid #1e1e1e;cursor:pointer;transition:background 0.15s;display:flex;flex-direction:column;gap:5px}
+.tile:active{background:#202020}
+.tile-icon{font-size:22px;margin-bottom:4px;line-height:1}
+.tile-name{font-size:13px;font-weight:500;color:#fff}
+.tile-sub{font-size:12px;color:#555}
+.stabs{display:flex;gap:0;margin:8px 18px 6px;background:#161616;border-radius:14px;padding:4px;flex-shrink:0}
+.stab{flex:1;text-align:center;padding:9px 0;border-radius:10px;font-size:12px;font-weight:500;color:#555;cursor:pointer;transition:all 0.15s}
+.stab.on{background:#fff;color:#000}
+.sub{display:none;flex:1;min-height:0}
+.sub.on{display:flex;flex-direction:column}
+.task-item{display:flex;align-items:flex-start;gap:13px}
+.cb{width:22px;height:22px;border-radius:7px;border:1.5px solid #3a3a3a;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s}
+.cb.on{background:#fff;border-color:#fff}
+.cb.on::after{content:'';width:11px;height:8px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px);display:block}
+.task-name{color:#fff;font-size:14px;line-height:1.4}
+.task-name.done{color:#3a3a3a;text-decoration:line-through}
+.task-meta{font-size:12px;color:#555;margin-top:3px}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:6px;border:0.5px solid #2a2a2a;color:#666;margin-top:6px}
+.r-item{display:flex;align-items:center;gap:13px}
+.rcb{width:22px;height:22px;border-radius:50%;border:1.5px solid #3a3a3a;flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s}
+.rcb.on{background:#fff;border-color:#fff}
+.rcb.on::after{content:'';width:11px;height:8px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px);display:block}
+.r-name{color:#fff;font-size:14px;flex:1}
+.r-name.done{color:#3a3a3a;text-decoration:line-through}
+.r-time{font-size:12px;color:#444}
+.h-item{background:#161616;border-radius:14px;padding:14px 16px;border:0.5px solid #1e1e1e}
+.h-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.h-name{color:#fff;font-size:14px}
+.h-streak{font-size:12px;color:#555}
+.h-streak b{color:#fff;font-weight:600}
+.h-dots{display:flex;gap:5px}
+.hdot{width:26px;height:26px;border-radius:8px;background:#1e1e1e;border:0.5px solid #2a2a2a;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.hdot.on{background:#fff}
+.hdot.on svg path{stroke:#000}
+.hdot svg{width:12px;height:12px}
+.hdot svg path{stroke:#3a3a3a;stroke-width:1.8;stroke-linecap:round;fill:none}
+.sport-stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.sp-stat{text-align:center;padding:12px 0}
+.sp-stat+.sp-stat{border-left:0.5px solid #222}
+.sp-val{color:#fff;font-size:22px;font-weight:600;letter-spacing:-0.02em}
+.sp-lbl{color:#555;font-size:11px;margin-top:4px;letter-spacing:0.06em;text-transform:uppercase}
+.wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wk-d{text-align:center}
+.wk-lbl{font-size:10px;color:#555;margin-bottom:6px;letter-spacing:0.06em;text-transform:uppercase}
+.wk-dot{width:36px;height:36px;border-radius:11px;margin:0 auto;background:#1e1e1e;display:flex;align-items:center;justify-content:center}
+.wk-dot.on{background:#fff}
+.wk-dot.today{border:1px solid #444}
+.wk-dot svg{width:14px;height:14px}
+.seance{background:#161616;border-radius:14px;padding:15px 16px;border:0.5px solid #1e1e1e}
+.seance-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.seance-name{color:#fff;font-size:14px;font-weight:500}
+.seance-date{color:#555;font-size:12px}
+.seance-stats{display:flex;gap:20px}
+.seance-val{color:#fff;font-size:15px;font-weight:600}
+.seance-lbl{color:#555;font-size:11px;margin-top:2px;text-transform:uppercase;letter-spacing:0.06em}
+.nutri-card{background:#161616;border-radius:14px;padding:14px;border:0.5px solid #1e1e1e}
+.nutri-lbl{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.nutri-val{font-size:22px;font-weight:600;color:#fff;letter-spacing:-0.02em}
+.nutri-target{font-size:12px;color:#444;margin-top:3px}
+.meal-row{display:flex;align-items:center;gap:13px;padding:13px 16px;background:#161616;border-radius:14px;border:0.5px solid #1e1e1e}
+.meal-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.meal-dot.w{background:#fff}.meal-dot.e{background:#2a2a2a;border:1px dashed #444}
+.meal-name{color:#fff;font-size:14px;font-weight:500;flex:1}
+.meal-name.empty{color:#3a3a3a}
+.meal-desc{color:#555;font-size:12px;margin-top:2px}
+.meal-kcal{font-size:12px;color:#555;white-space:nowrap}
+.focus-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;padding:32px;text-align:center}
+.focus-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#444;margin-bottom:20px}
+.focus-task{color:#fff;font-size:19px;font-weight:500;line-height:1.4;margin-bottom:48px;max-width:240px}
+.dur-row{display:flex;gap:10px;margin-bottom:40px;width:100%}
+.dur-btn{flex:1;padding:11px 0;border-radius:12px;background:#161616;border:0.5px solid #2a2a2a;color:#555;font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:all 0.15s}
+.dur-btn.on{background:#fff;color:#000;border-color:#fff}
+.focus-timer{font-size:80px;font-weight:200;color:#fff;letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.focus-sub{font-size:12px;color:#3a3a3a;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:48px}
+.focus-btns{display:flex;gap:12px;width:100%}
+.focus-btn{flex:1;padding:16px;border-radius:14px;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all 0.2s}
+.focus-btn.pause{background:#222;color:#fff}
+.focus-btn.stop{background:#161616;color:#444;border:0.5px solid #222}
+.if-row{display:flex;gap:7px;flex-wrap:wrap}
+.ifb{font-size:11px;padding:6px 13px;border-radius:20px;border:0.5px solid #2a2a2a;color:#555;cursor:pointer;background:transparent;transition:all 0.15s}
+.ifb.on{background:#fff;color:#000;border-color:#fff}
+.idea-card{background:#161616;border-radius:16px;padding:16px;border:0.5px solid #1e1e1e}
+.idea-tag{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.idea-title{color:#fff;font-size:15px;font-weight:500;line-height:1.35}
+.idea-prev{color:#555;font-size:13px;margin-top:6px;line-height:1.5}
+.idea-date{color:#3a3a3a;font-size:12px;margin-top:10px}
+.jq{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#555;margin-bottom:9px}
+.ja{color:#fff;font-size:14px;line-height:1.6;font-style:italic}
+.je{color:#2a2a2a;font-size:14px;font-style:italic}
+.jdiv{height:0.5px;background:#1e1e1e;margin:14px 0}
+.rv-stat{flex:1;text-align:center;padding:14px 0}
+.rv-stat+.rv-stat{border-left:0.5px solid #222}
+.rv-val{color:#fff;font-size:26px;font-weight:600}
+.rv-lbl{color:#555;font-size:11px;margin-top:4px;text-transform:uppercase;letter-spacing:0.08em}
+.rv-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid #1e1e1e}
+.rv-row:last-child{border:none}
+.rv-key{color:#555;font-size:13px}
+.rv-val2{color:#fff;font-size:13px;font-weight:500}
+.av{width:68px;height:68px;border-radius:50%;background:#222;border:2px solid #2a2a2a;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:600}
+.pro-name{color:#fff;font-size:20px;font-weight:600;text-align:center}
+.pro-sub{color:#555;font-size:13px;text-align:center;margin-top:4px}
+.pro-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#000;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-top:12px}
+.set-item{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:#161616;border-radius:14px}
+.set-left{display:flex;align-items:center;gap:12px}
+.set-ico{width:32px;height:32px;border-radius:10px;background:#222;display:flex;align-items:center;justify-content:center}
+.set-name{color:#fff;font-size:14px}
+.set-arr{color:#3a3a3a;font-size:18px}
+.tog{width:40px;height:22px;background:#fff;border-radius:11px;position:relative;cursor:pointer}
+.tog::after{content:'';position:absolute;top:3px;left:19px;width:16px;height:16px;background:#000;border-radius:50%}
+.sep{height:0.5px;background:#1e1e1e}
+.tab-bar{display:flex;background:#111;border-top:0.5px solid #1e1e1e;padding:12px 10px 28px;flex-shrink:0}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:8px 0;border-radius:14px;transition:background 0.15s}
+.tab.on{background:#1a1a1a}
+.tab-lbl{font-size:10px;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;color:#555}
+.tab.on .tab-lbl{color:#fff}
+.tab-ico{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+
+
+/* ── PWA MOBILE OVERRIDES ── */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; height: 100%;
+  background: #0d0d0d;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* Make the screen fill the whole viewport */
+.screen {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1;
+  background: #0d0d0d;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+  height: 100%;
+}
+/* scroll-body must scroll properly */
+.scroll-body {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+/* status bar time update */
+.st { color: #fff; }
+</style>
+</head>
+<body>
+<div class="screen">
+
+<!-- ACCUEIL -->
+<div id="p-home" class="page active">
+  <div class="sb"><span class="st">9:41</span><div class="si"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="bat"><div class="bat-fill"></div></div></div></div>
+  <div class="greet-block"><div class="greet-name">Bonjour.</div><div class="greet-sub">Dimanche 26 avril · 3 tâches aujourd'hui</div></div>
+  <div class="scroll-body">
+    <div>
+      <div class="lbl">Agenda du jour</div>
+      <div class="card col" style="gap:12px">
+        <div class="row"><div class="ev-dot w"></div><div style="flex:1"><div class="ev-name">Réunion équipe</div><div class="ev-time">10:00 — 11:30</div></div><div class="ev-tag">Pro</div></div>
+        <div class="sep"></div>
+        <div class="row"><div class="ev-dot g"></div><div style="flex:1"><div class="ev-name">Run — 8 km</div><div class="ev-time">18:00</div></div><div class="ev-tag">Sport</div></div>
+        <div class="sep"></div>
+        <div class="row"><div class="ev-dot g"></div><div style="flex:1"><div class="ev-name">Dîner Thomas</div><div class="ev-time">20:30</div></div><div class="ev-tag">Perso</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="lbl">Routines</div>
+      <div class="g2">
+        <div class="tile" onclick="switchTo('jour','routine')"><div class="tile-icon">☀</div><div class="tile-name">Matin</div><div class="tile-sub">3 / 5 faites</div><div class="pbar"><div class="pfill" style="width:60%"></div></div></div>
+        <div class="tile" onclick="switchTo('jour','routine')"><div class="tile-icon">◑</div><div class="tile-name">Soir</div><div class="tile-sub">0 / 4 faites</div><div class="pbar"><div class="pfill" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="lbl">Semaine</div>
+      <div class="g2">
+        <div class="card-sm"><div class="stat-lbl">Tâches</div><div class="stat-val">7<span style="font-size:16px;color:#555"> / 12</span></div><div class="stat-sub">complétées</div></div>
+        <div class="card-sm"><div class="stat-lbl">Habitudes</div><div class="stat-val">82<span style="font-size:16px;color:#555">%</span></div><div class="stat-sub">taux réussite</div></div>
+        <div class="card-sm"><div class="stat-lbl">Sport</div><div class="stat-val">3<span style="font-size:16px;color:#555"> séances</span></div><div class="stat-sub">objectif : 4</div></div>
+        <div class="card-sm"><div class="stat-lbl">Focus</div><div class="stat-val">4<span style="font-size:16px;color:#555"> sessions</span></div><div class="stat-sub">3h de travail</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="lbl">Objectif hebdo</div>
+      <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="color:#fff;font-size:14px;font-weight:500">Progression globale</span><span style="color:#555;font-size:13px">71%</span></div><div class="pbar" style="height:4px"><div class="pfill" style="width:71%"></div></div></div>
+    </div>
+    <div>
+      <div class="lbl">Accès rapide</div>
+      <div class="g2">
+        <div class="tile" onclick="goTab('focus')"><div class="tile-icon">◎</div><div class="tile-name">Focus</div><div class="tile-sub">Lancer session</div></div>
+        <div class="tile" onclick="switchTo('espace','journal')"><div class="tile-icon">✦</div><div class="tile-name">Journal</div><div class="tile-sub">Soir non rempli</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNÉE -->
+<div id="p-jour" class="page">
+  <div class="sb"><span class="st">9:41</span><div class="si"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="bat"><div class="bat-fill"></div></div></div></div>
+  <div class="ph"><div class="pt">Journée</div><div class="pd">26 AVR</div></div>
+  <div class="stabs" id="stabs-jour">
+    <div class="stab on" onclick="showSub('jour','taches',this)">Tâches</div>
+    <div class="stab" onclick="showSub('jour','routine',this)">Routine</div>
+    <div class="stab" onclick="showSub('jour','habitudes',this)">Habitudes</div>
+    <div class="stab" onclick="showSub('jour','calendrier',this)">Agenda</div>
+  </div>
+  <div id="jour-taches" class="sub on"><div class="scroll-body" style="padding-top:10px">
+    <div><div class="lbl">Prioritaires</div><div class="card col" style="gap:14px">
+      <div class="task-item"><div class="cb on" onclick="toggleCB(this)"></div><div><div class="task-name done">Finir deck investisseurs</div><div class="task-meta">Hier · <span class="badge">Pro</span></div></div></div>
+      <div class="sep"></div>
+      <div class="task-item"><div class="cb" onclick="toggleCB(this)"></div><div><div class="task-name">Appeler comptable</div><div class="task-meta">Aujourd'hui · <span class="badge">Pro</span></div></div></div>
+      <div class="sep"></div>
+      <div class="task-item"><div class="cb" onclick="toggleCB(this)"></div><div><div class="task-name">Préparer slides lundi</div><div class="task-meta">Demain · <span class="badge">Pro</span></div></div></div>
+    </div></div>
+    <div><div class="lbl">Projets</div><div class="card col" style="gap:14px">
+      <div class="task-item"><div class="cb" onclick="toggleCB(this)"></div><div><div class="task-name">Commander équipement sport</div><div class="task-meta">Cette semaine · <span class="badge">Perso</span></div></div></div>
+      <div class="sep"></div>
+      <div class="task-item"><div class="cb" onclick="toggleCB(this)"></div><div><div class="task-name">Valider maquettes Vaulte</div><div class="task-meta">Demain · <span class="badge">Projet</span></div></div></div>
+      <div class="sep"></div>
+      <div class="task-item"><div class="cb on" onclick="toggleCB(this)"></div><div><div class="task-name done">Renouveler abonnement salle</div><div class="task-meta">Jeudi · <span class="badge">Perso</span></div></div></div>
+    </div></div>
+    <div><div class="lbl">Courses</div><div class="card col" style="gap:14px">
+      <div class="task-item"><div class="cb" onclick="toggleCB(this)"></div><div><div class="task-name">Eau, flocons avoine, riz</div></div></div>
+      <div class="sep"></div>
+      <div class="task-item"><div class="cb" onclick="toggleCB(this)"></div><div><div class="task-name">Fruits rouges, bananes</div></div></div>
+      <div class="sep"></div>
+      <div class="task-item"><div class="cb on" onclick="toggleCB(this)"></div><div><div class="task-name done">Protéines whey</div></div></div>
+    </div></div>
+  </div></div>
+  <div id="jour-routine" class="sub"><div class="scroll-body" style="padding-top:10px">
+    <div><div class="lbl">Matin</div><div class="card col" style="gap:14px">
+      <div class="r-item"><div class="rcb on" onclick="toggleRCB(this)"></div><span class="r-name done">Méditation 10 min</span><span class="r-time">06:30</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb on" onclick="toggleRCB(this)"></div><span class="r-name done">Verre d'eau à jeun</span><span class="r-time">06:40</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb on" onclick="toggleRCB(this)"></div><span class="r-name done">Revue agenda du jour</span><span class="r-time">07:00</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb" onclick="toggleRCB(this)"></div><span class="r-name">Lecture 20 min</span><span class="r-time">07:15</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb" onclick="toggleRCB(this)"></div><span class="r-name">Douche froide</span><span class="r-time">07:35</span></div>
+    </div></div>
+    <div><div class="lbl">Soir</div><div class="card col" style="gap:14px">
+      <div class="r-item"><div class="rcb" onclick="toggleRCB(this)"></div><span class="r-name">Revue tâches du jour</span><span class="r-time">21:00</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb" onclick="toggleRCB(this)"></div><span class="r-name">Journal du soir</span><span class="r-time">21:15</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb" onclick="toggleRCB(this)"></div><span class="r-name">Préparer lendemain</span><span class="r-time">21:30</span></div>
+      <div class="sep"></div>
+      <div class="r-item"><div class="rcb" onclick="toggleRCB(this)"></div><span class="r-name">Écrans off</span><span class="r-time">22:00</span></div>
+    </div></div>
+  </div></div>
+  <div id="jour-habitudes" class="sub"><div class="scroll-body" style="padding-top:10px">
+    <div><div class="lbl">Cette semaine</div><div class="col" style="gap:10px">
+      <div class="h-item"><div class="h-top"><span class="h-name">8 verres d'eau</span><span class="h-streak">Streak <b>12j</b></span></div><div class="h-dots"><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot" onclick="toggleHD(this)"></div></div></div>
+      <div class="h-item"><div class="h-top"><span class="h-name">Méditation</span><span class="h-streak">Streak <b>21j</b></span></div><div class="h-dots"><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot" onclick="toggleHD(this)"></div></div></div>
+      <div class="h-item"><div class="h-top"><span class="h-name">Lecture 20 min</span><span class="h-streak">Streak <b>5j</b></span></div><div class="h-dots"><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot" onclick="toggleHD(this)"></div><div class="hdot" onclick="toggleHD(this)"></div></div></div>
+      <div class="h-item"><div class="h-top"><span class="h-name">Pas de sucre</span><span class="h-streak">Streak <b>3j</b></span></div><div class="h-dots"><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot" onclick="toggleHD(this)"></div><div class="hdot" onclick="toggleHD(this)"></div><div class="hdot" onclick="toggleHD(this)"></div><div class="hdot" onclick="toggleHD(this)"></div></div></div>
+      <div class="h-item"><div class="h-top"><span class="h-name">Douche froide</span><span class="h-streak">Streak <b>8j</b></span></div><div class="h-dots"><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot on"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5"/></svg></div><div class="hdot" onclick="toggleHD(this)"></div></div></div>
+    </div></div>
+    <div><div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="color:#fff;font-size:14px;font-weight:500">Réussite semaine</span><span style="color:#555;font-size:13px">82%</span></div><div class="pbar" style="height:4px"><div class="pfill" style="width:82%"></div></div></div></div>
+  </div></div>
+
+  <!-- AGENDA / CALENDRIER -->
+  <div id="jour-calendrier" class="sub"><div class="scroll-body" style="padding-top:10px">
+
+    <!-- Mois -->
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <button onclick="prevMonth()" style="background:none;border:none;color:#555;font-size:20px;cursor:pointer;padding:0 4px">‹</button>
+        <span id="cal-title" style="color:#fff;font-size:15px;font-weight:500">Avril 2026</span>
+        <button onclick="nextMonth()" style="background:none;border:none;color:#555;font-size:20px;cursor:pointer;padding:0 4px">›</button>
+      </div>
+      <!-- Day labels -->
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:6px">
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">L</div>
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">M</div>
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">M</div>
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">J</div>
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">V</div>
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">S</div>
+        <div style="text-align:center;font-size:10px;color:#555;font-weight:600;letter-spacing:0.08em;padding:4px 0">D</div>
+      </div>
+      <!-- Calendar grid -->
+      <div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px"></div>
+    </div>
+
+    <!-- Events for selected day -->
+    <div>
+      <div class="lbl" id="cal-day-label">Dimanche 26 avril</div>
+      <div id="cal-events" class="col" style="gap:8px">
+        <div class="card col" style="gap:12px">
+          <div class="row"><div class="ev-dot w"></div><div style="flex:1"><div class="ev-name">Réunion équipe</div><div class="ev-time">10:00 — 11:30</div></div><div class="ev-tag">Pro</div></div>
+          <div class="sep"></div>
+          <div class="row"><div class="ev-dot g"></div><div style="flex:1"><div class="ev-name">Run — 8 km</div><div class="ev-time">18:00</div></div><div class="ev-tag">Sport</div></div>
+          <div class="sep"></div>
+          <div class="row"><div class="ev-dot g"></div><div style="flex:1"><div class="ev-name">Dîner Thomas</div><div class="ev-time">20:30</div></div><div class="ev-tag">Perso</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming events -->
+    <div>
+      <div class="lbl">Événements à venir</div>
+      <div class="col" style="gap:8px">
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Mariage Pierre & Sarah</div><div class="meal-desc">28 juin · Bordeaux</div></div><div class="meal-kcal" style="color:#555;white-space:nowrap">63j</div></div>
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Anniversaire Maman</div><div class="meal-desc">12 mai · Paris</div></div><div class="meal-kcal" style="color:#555;white-space:nowrap">16j</div></div>
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Rdv comptable</div><div class="meal-desc">30 avr · 14:00</div></div><div class="meal-kcal" style="color:#555;white-space:nowrap">4j</div></div>
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Stage surf Hossegor</div><div class="meal-desc">10 août · 5 jours</div></div><div class="meal-kcal" style="color:#555;white-space:nowrap">106j</div></div>
+      </div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- FOCUS -->
+<div id="p-focus" class="page">
+  <div class="sb"><span class="st">9:41</span><div class="si"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="bat"><div class="bat-fill"></div></div></div></div>
+  <div class="focus-wrap">
+    <div class="focus-eyebrow">Session en cours</div>
+    <div class="focus-task">Valider maquettes app Vaulte</div>
+    <div class="dur-row">
+      <div class="dur-btn" onclick="setDur(this,25)">25 min</div>
+      <div class="dur-btn on" onclick="setDur(this,45)">45 min</div>
+      <div class="dur-btn" onclick="setDur(this,90)">90 min</div>
+    </div>
+    <div class="focus-timer" id="ftimer">44:12</div>
+    <div class="focus-sub">Restant</div>
+    <div class="focus-btns">
+      <button class="focus-btn pause" onclick="toggleFocus(this)">Pause</button>
+      <button class="focus-btn stop" onclick="goTab('home')">Arrêter</button>
+    </div>
+  </div>
+</div>
+
+<!-- SANTÉ -->
+<div id="p-sante" class="page">
+  <div class="sb"><span class="st">9:41</span><div class="si"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="bat"><div class="bat-fill"></div></div></div></div>
+  <div class="ph"><div class="pt">Santé</div><div class="pd">Sem. 17</div></div>
+  <div class="stabs" id="stabs-sante">
+    <div class="stab on" onclick="showSub('sante','sport',this)">Sport</div>
+    <div class="stab" onclick="showSub('sante','nutrition',this)">Nutrition</div>
+    <div class="stab" onclick="showSub('sante','bilan',this)">Bilan</div>
+  </div>
+  <div id="sante-sport" class="sub on"><div class="scroll-body" style="padding-top:10px">
+    <div><div class="lbl">Cette semaine</div><div class="card"><div class="sport-stats"><div class="sp-stat"><div class="sp-val">3</div><div class="sp-lbl">Séances</div></div><div class="sp-stat"><div class="sp-val">22 km</div><div class="sp-lbl">Distance</div></div><div class="sp-stat"><div class="sp-val">4h10</div><div class="sp-lbl">Total</div></div></div></div></div>
+    <div><div class="lbl">Calendrier</div><div class="card"><div class="wk-grid">
+      <div class="wk-d"><div class="wk-lbl">L</div><div class="wk-dot on"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+      <div class="wk-d"><div class="wk-lbl">M</div><div class="wk-dot"></div></div>
+      <div class="wk-d"><div class="wk-lbl">M</div><div class="wk-dot on"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+      <div class="wk-d"><div class="wk-lbl">J</div><div class="wk-dot on"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></svg></div></div>
+      <div class="wk-d"><div class="wk-lbl">V</div><div class="wk-dot"></div></div>
+      <div class="wk-d"><div class="wk-lbl">S</div><div class="wk-dot"></div></div>
+      <div class="wk-d"><div class="wk-lbl">D</div><div class="wk-dot today"></div></div>
+    </div></div></div>
+    <div><div class="lbl">Séances récentes</div><div class="col" style="gap:10px">
+      <div class="seance"><div class="seance-h"><span class="seance-name">Run matinal</span><span class="seance-date">Jeudi 24</span></div><div class="seance-stats"><div><div class="seance-val">8.2 km</div><div class="seance-lbl">Distance</div></div><div><div class="seance-val">48 min</div><div class="seance-lbl">Durée</div></div><div><div class="seance-val">5:50/km</div><div class="seance-lbl">Allure</div></div></div></div>
+      <div class="seance"><div class="seance-h"><span class="seance-name">Muscu — Push</span><span class="seance-date">Mercredi 23</span></div><div class="seance-stats"><div><div class="seance-val">6 exos</div><div class="seance-lbl">Exercices</div></div><div><div class="seance-val">55 min</div><div class="seance-lbl">Durée</div></div><div><div class="seance-val">4 220 kg</div><div class="seance-lbl">Volume</div></div></div></div>
+      <div class="seance"><div class="seance-h"><span class="seance-name">Yoga — Mobilité</span><span class="seance-date">Lundi 21</span></div><div class="seance-stats"><div><div class="seance-val">30 min</div><div class="seance-lbl">Durée</div></div><div><div class="seance-val">Récup</div><div class="seance-lbl">Type</div></div></div></div>
+    </div></div>
+    <div><div class="lbl">Prochain entraînement</div><div class="card row"><div class="ev-dot w"></div><div style="flex:1"><div class="ev-name">Run — 8 km</div><div class="ev-time">Aujourd'hui · 18:00 · Parc de Sceaux</div></div></div></div>
+  </div></div>
+  <div id="sante-nutrition" class="sub"><div class="scroll-body" style="padding-top:10px">
+
+    <!-- SCANNER BUTTON -->
+    <div>
+      <div class="lbl">Scanner une assiette</div>
+      <div id="scan-zone" style="background:#161616;border-radius:18px;border:1px dashed #333;padding:24px 18px;text-align:center;cursor:pointer;transition:background 0.15s" onclick="document.getElementById('scan-input').click()">
+        <input type="file" id="scan-input" accept="image/*" capture="environment" style="display:none" onchange="handleScan(event)">
+        <div style="width:48px;height:48px;border-radius:50%;background:#222;margin:0 auto 12px;display:flex;align-items:center;justify-content:center">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="5" width="18" height="14" rx="2.5" stroke="#fff" stroke-width="1.5"/><circle cx="11" cy="12" r="3.5" stroke="#fff" stroke-width="1.5"/><path d="M7 5l1.5-2h5L15 5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="color:#fff;font-size:14px;font-weight:500;margin-bottom:4px">Photographier mon repas</div>
+        <div style="color:#555;font-size:12px">L'IA analyse et estime les calories</div>
+      </div>
+    </div>
+
+    <!-- SCAN RESULT (hidden by default) -->
+    <div id="scan-result" style="display:none">
+      <div class="lbl">Résultat analyse</div>
+      <div style="background:#161616;border-radius:18px;border:0.5px solid #1e1e1e;overflow:hidden">
+        <img id="scan-preview" style="width:100%;height:160px;object-fit:cover;display:block" src="" alt="Repas scanné">
+        <div id="scan-loading" style="padding:20px 18px;text-align:center">
+          <div style="color:#555;font-size:13px;margin-bottom:10px">Analyse en cours…</div>
+          <div style="height:2px;background:#222;border-radius:2px;overflow:hidden"><div id="scan-progress" style="height:100%;background:#fff;border-radius:2px;width:0%;transition:width 0.3s"></div></div>
+        </div>
+        <div id="scan-data" style="display:none;padding:18px">
+          <div style="color:#fff;font-size:15px;font-weight:500;margin-bottom:4px" id="scan-dish">—</div>
+          <div style="color:#555;font-size:12px;margin-bottom:16px" id="scan-confidence">—</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+            <div style="text-align:center;background:#1a1a1a;border-radius:10px;padding:10px 4px"><div style="color:#fff;font-size:16px;font-weight:600" id="s-kcal">—</div><div style="color:#555;font-size:10px;margin-top:3px;text-transform:uppercase;letter-spacing:0.08em">kcal</div></div>
+            <div style="text-align:center;background:#1a1a1a;border-radius:10px;padding:10px 4px"><div style="color:#fff;font-size:16px;font-weight:600" id="s-prot">—</div><div style="color:#555;font-size:10px;margin-top:3px;text-transform:uppercase;letter-spacing:0.08em">prot.</div></div>
+            <div style="text-align:center;background:#1a1a1a;border-radius:10px;padding:10px 4px"><div style="color:#fff;font-size:16px;font-weight:600" id="s-gluc">—</div><div style="color:#555;font-size:10px;margin-top:3px;text-transform:uppercase;letter-spacing:0.08em">gluc.</div></div>
+            <div style="text-align:center;background:#1a1a1a;border-radius:10px;padding:10px 4px"><div style="color:#fff;font-size:16px;font-weight:600" id="s-lip">—</div><div style="color:#555;font-size:10px;margin-top:3px;text-transform:uppercase;letter-spacing:0.08em">lip.</div></div>
+          </div>
+          <div id="scan-ingredients" style="color:#555;font-size:12px;line-height:1.6;margin-bottom:16px"></div>
+          <div style="display:flex;gap:8px">
+            <button onclick="addMeal()" style="flex:1;padding:12px;border-radius:12px;background:#fff;color:#000;font-size:13px;font-weight:500;border:none;cursor:pointer">Ajouter au journal</button>
+            <button onclick="resetScan()" style="padding:12px 16px;border-radius:12px;background:#1a1a1a;color:#555;font-size:13px;border:0.5px solid #2a2a2a;cursor:pointer">Reprendre</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MACROS DU JOUR -->
+    <div>
+      <div class="lbl">Aujourd'hui</div>
+      <div class="g2">
+        <div class="nutri-card"><div class="nutri-lbl">Calories</div><div class="nutri-val" id="n-kcal">1 840</div><div class="nutri-target">/ 2 100 kcal</div><div class="pbar"><div class="pfill" id="nf-kcal" style="width:88%"></div></div></div>
+        <div class="nutri-card"><div class="nutri-lbl">Protéines</div><div class="nutri-val" id="n-prot">142 g</div><div class="nutri-target">/ 160 g</div><div class="pbar"><div class="pfill" id="nf-prot" style="width:89%"></div></div></div>
+        <div class="nutri-card"><div class="nutri-lbl">Glucides</div><div class="nutri-val" id="n-gluc">190 g</div><div class="nutri-target">/ 240 g</div><div class="pbar"><div class="pfill" id="nf-gluc" style="width:79%"></div></div></div>
+        <div class="nutri-card"><div class="nutri-lbl">Lipides</div><div class="nutri-val" id="n-lip">62 g</div><div class="nutri-target">/ 70 g</div><div class="pbar"><div class="pfill" id="nf-lip" style="width:89%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- REPAS -->
+    <div>
+      <div class="lbl">Repas du jour</div>
+      <div class="col" style="gap:8px" id="meal-list">
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Petit déjeuner</div><div class="meal-desc">Flocons avoine, banane, café</div></div><div class="meal-kcal">420 kcal</div></div>
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Déjeuner</div><div class="meal-desc">Riz, poulet grillé, légumes</div></div><div class="meal-kcal">680 kcal</div></div>
+        <div class="meal-row"><div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">Collation</div><div class="meal-desc">Yaourt grec, noix de cajou</div></div><div class="meal-kcal">210 kcal</div></div>
+        <div class="meal-row" id="diner-placeholder" style="border:0.5px dashed #2a2a2a;background:transparent"><div class="meal-dot e"></div><div style="flex:1"><div class="meal-name empty">Dîner à renseigner</div></div><div class="meal-kcal" style="color:#2a2a2a">—</div></div>
+      </div>
+    </div>
+
+    <!-- HYDRATATION -->
+    <div><div class="lbl">Hydratation</div><div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="color:#fff;font-size:14px;font-weight:500">6 / 8 verres</span><span style="color:#555;font-size:13px">75%</span></div>
+      <div style="display:flex;gap:7px">
+        <div style="flex:1;height:32px;background:#fff;border-radius:8px"></div>
+        <div style="flex:1;height:32px;background:#fff;border-radius:8px"></div>
+        <div style="flex:1;height:32px;background:#fff;border-radius:8px"></div>
+        <div style="flex:1;height:32px;background:#fff;border-radius:8px"></div>
+        <div style="flex:1;height:32px;background:#fff;border-radius:8px"></div>
+        <div style="flex:1;height:32px;background:#fff;border-radius:8px"></div>
+        <div style="flex:1;height:32px;background:#1e1e1e;border-radius:8px;border:0.5px dashed #2a2a2a"></div>
+        <div style="flex:1;height:32px;background:#1e1e1e;border-radius:8px;border:0.5px dashed #2a2a2a"></div>
+      </div>
+    </div></div>
+
+  </div></div>
+
+  <!-- BILAN ÉNERGÉTIQUE -->
+  <div id="sante-bilan" class="sub"><div class="scroll-body" style="padding-top:10px">
+
+    <!-- SOLDE DU JOUR -->
+    <div>
+      <div class="lbl">Solde du jour</div>
+      <div style="background:#161616;border-radius:18px;border:0.5px solid #1e1e1e;padding:20px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px">
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:6px">Absorbées</div>
+            <div style="font-size:32px;font-weight:600;color:#fff;letter-spacing:-0.03em;line-height:1">1 840</div>
+            <div style="font-size:12px;color:#555;margin-top:3px">kcal mangées</div>
+          </div>
+          <div style="font-size:28px;color:#333;font-weight:300;padding-bottom:8px">—</div>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:6px">Dépensées</div>
+            <div style="font-size:32px;font-weight:600;color:#fff;letter-spacing:-0.03em;line-height:1">2 380</div>
+            <div style="font-size:12px;color:#555;margin-top:3px">kcal brûlées</div>
+          </div>
+          <div style="font-size:28px;color:#333;font-weight:300;padding-bottom:8px">=</div>
+          <div style="text-align:right">
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#555;margin-bottom:6px">Solde</div>
+            <div style="font-size:32px;font-weight:600;color:#fff;letter-spacing:-0.03em;line-height:1">−540</div>
+            <div style="font-size:12px;color:#555;margin-top:3px">déficit</div>
+          </div>
+        </div>
+        <!-- Visual bar -->
+        <div style="position:relative;height:6px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:10px">
+          <div style="position:absolute;left:0;top:0;height:100%;width:77%;background:#fff;border-radius:3px"></div>
+          <div style="position:absolute;left:77%;top:-2px;height:10px;width:2px;background:#555;border-radius:1px"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <div style="font-size:11px;color:#555">Mangé : 77%</div>
+          <div style="font-size:11px;color:#555">Objectif : 2 100 kcal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DÉCOMPOSITION DÉPENSE -->
+    <div>
+      <div class="lbl">Détail des dépenses</div>
+      <div style="background:#161616;border-radius:18px;border:0.5px solid #1e1e1e;padding:18px">
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid #1e1e1e">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:8px;height:8px;border-radius:2px;background:#fff"></div>
+              <span style="color:#fff;font-size:13px">Métabolisme de base</span>
+            </div>
+            <span style="color:#fff;font-size:13px;font-weight:500">1 750 kcal</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid #1e1e1e">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:8px;height:8px;border-radius:2px;background:#fff;opacity:0.6"></div>
+              <span style="color:#fff;font-size:13px">Run — 8 km</span>
+            </div>
+            <span style="color:#fff;font-size:13px;font-weight:500">+ 520 kcal</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid #1e1e1e">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:8px;height:8px;border-radius:2px;background:#fff;opacity:0.3"></div>
+              <span style="color:#fff;font-size:13px">Activité quotidienne</span>
+            </div>
+            <span style="color:#fff;font-size:13px;font-weight:500">+ 110 kcal</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="width:8px;height:8px;border-radius:2px;background:#fff;opacity:0.15"></div>
+              <span style="color:#555;font-size:13px">Total</span>
+            </div>
+            <span style="color:#fff;font-size:14px;font-weight:600">2 380 kcal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMAINE -->
+    <div>
+      <div class="lbl">Bilan des 7 derniers jours</div>
+      <div style="background:#161616;border-radius:18px;border:0.5px solid #1e1e1e;padding:18px">
+        <!-- Mini bar chart -->
+        <div style="display:flex;align-items:flex-end;gap:6px;height:80px;margin-bottom:12px">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:52px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9"></div>
+              <div style="height:62px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#555;text-transform:uppercase">L</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:44px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9"></div>
+              <div style="height:44px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#555;text-transform:uppercase">M</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:60px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9"></div>
+              <div style="height:72px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#555;text-transform:uppercase">M</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:48px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9"></div>
+              <div style="height:56px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#555;text-transform:uppercase">J</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:42px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9"></div>
+              <div style="height:40px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#555;text-transform:uppercase">V</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:55px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9"></div>
+              <div style="height:48px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#555;text-transform:uppercase">S</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:100%;display:flex;flex-direction:column;gap:2px;flex:1;justify-content:flex-end">
+              <div style="height:38px;background:#fff;border-radius:4px 4px 0 0;opacity:0.9;border:1px solid #555"></div>
+              <div style="height:0px;background:#333;border-radius:4px 4px 0 0"></div>
+            </div>
+            <div style="font-size:9px;color:#fff;text-transform:uppercase">D</div>
+          </div>
+        </div>
+        <!-- Legend -->
+        <div style="display:flex;gap:16px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;background:#fff;border-radius:2px"></div><span style="color:#555;font-size:11px">Absorbées</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:10px;height:10px;background:#333;border-radius:2px"></div><span style="color:#555;font-size:11px">Dépensées</span></div>
+        </div>
+        <!-- Weekly stats -->
+        <div style="height:0.5px;background:#1e1e1e;margin-bottom:12px"></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #1e1e1e">
+          <span style="color:#555;font-size:12px">Déficit moyen / jour</span>
+          <span style="color:#fff;font-size:12px;font-weight:500">−320 kcal</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #1e1e1e">
+          <span style="color:#555;font-size:12px">Déficit total semaine</span>
+          <span style="color:#fff;font-size:12px;font-weight:500">−2 240 kcal</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #1e1e1e">
+          <span style="color:#555;font-size:12px">Moy. calories absorbées</span>
+          <span style="color:#fff;font-size:12px;font-weight:500">1 920 kcal</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0">
+          <span style="color:#555;font-size:12px">Moy. calories dépensées</span>
+          <span style="color:#fff;font-size:12px;font-weight:500">2 240 kcal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBJECTIF -->
+    <div>
+      <div class="lbl">Objectif calorique</div>
+      <div style="background:#161616;border-radius:18px;border:0.5px solid #1e1e1e;padding:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <span style="color:#fff;font-size:14px;font-weight:500">Prise de masse</span>
+          <span style="font-size:11px;color:#555;background:#222;border-radius:20px;padding:4px 12px">Actif</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between"><span style="color:#555;font-size:12px">Objectif journalier</span><span style="color:#fff;font-size:12px;font-weight:500">Surplus +200 kcal</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#555;font-size:12px">Cible absorbées</span><span style="color:#fff;font-size:12px;font-weight:500">2 580 kcal</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#555;font-size:12px">Ratio protéines</span><span style="color:#fff;font-size:12px;font-weight:500">2g / kg · 160g/j</span></div>
+          <div style="height:0.5px;background:#1e1e1e"></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:#555;font-size:12px">Aujourd'hui vs objectif</span><span style="color:#fff;font-size:12px;font-weight:500">−740 kcal</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div></div>
+
+</div>
+
+<!-- ESPACE -->
+<div id="p-espace" class="page">
+  <div class="sb"><span class="st">9:41</span><div class="si"><div class="sig"><i></i><i></i><i></i><i></i></div><div class="bat"><div class="bat-fill"></div></div></div></div>
+  <div class="ph"><div class="pt">Espace</div></div>
+  <div class="stabs" id="stabs-espace">
+    <div class="stab on" onclick="showSub('espace','idees',this)">Idées</div>
+    <div class="stab" onclick="showSub('espace','journal',this)">Journal</div>
+    <div class="stab" onclick="showSub('espace','revue',this)">Revue</div>
+  </div>
+  <div id="espace-idees" class="sub on"><div class="scroll-body" style="padding-top:10px">
+    <div class="if-row">
+      <div class="ifb on" onclick="filterI(this,'all')">Tout</div>
+      <div class="ifb" onclick="filterI(this,'business')">Business</div>
+      <div class="ifb" onclick="filterI(this,'projet')">Projet</div>
+      <div class="ifb" onclick="filterI(this,'perso')">Perso</div>
+      <div class="ifb" onclick="filterI(this,'event')">Événements</div>
+    </div>
+    <div id="ilist" class="col" style="gap:10px">
+      <div class="idea-card" data-c="business"><div class="idea-tag">Idée · Business</div><div class="idea-title">App nutrition pour sportifs amateurs</div><div class="idea-prev">Nichée entre Yazio et MyFitnessPal, axée récupération musculaire et performance…</div><div class="idea-date">Hier, 22:14</div></div>
+      <div class="idea-card" data-c="projet"><div class="idea-tag">Projet · Pro</div><div class="idea-title">Restructuration offre freelance Q3</div><div class="idea-prev">3 packages clairs, retainer mensuel, moins de petites missions ponctuelles…</div><div class="idea-date">24 avr, 10:32</div></div>
+      <div class="idea-card" data-c="business"><div class="idea-tag">Idée · Business</div><div class="idea-title">Newsletter hebdo productivité</div><div class="idea-prev">Format court — 3 idées par semaine. Cible : freelances 25-35 ans.</div><div class="idea-date">22 avr, 18:50</div></div>
+      <div class="idea-card" data-c="perso"><div class="idea-tag">Voyage · Perso</div><div class="idea-title">Japon — automne 2026</div><div class="idea-prev">Tokyo, Kyoto, Osaka. Budget ~3 200€. Période idéale : mi-octobre.</div><div class="idea-date">20 avr, 19:05</div></div>
+      <div class="idea-card" data-c="projet"><div class="idea-tag">Projet · Perso</div><div class="idea-title">Apprendre le surf cet été</div><div class="idea-prev">Stage 5 jours à Hossegor en août. Budget ~600€.</div><div class="idea-date">18 avr, 09:20</div></div>
+      <div class="idea-card" data-c="event"><div class="idea-tag">Événement · Mai</div><div class="idea-title">Anniversaire Maman — 12 mai</div><div class="idea-prev">Réserver restaurant Le Comptoir. Cadeau : cours de poterie Paris 18e.</div><div class="idea-date">15 avr</div></div>
+      <div class="idea-card" data-c="event"><div class="idea-tag">Événement · Juin</div><div class="idea-title">Mariage Pierre & Sarah — 28 juin</div><div class="idea-prev">Cadeau sur Zola. Tenue : costume bleu marine. Hôtel à réserver avant le 15 mai.</div><div class="idea-date">10 avr</div></div>
+    </div>
+  </div></div>
+  <div id="espace-journal" class="sub"><div class="scroll-body" style="padding-top:10px">
+    <div><div class="lbl">Matin — rempli</div><div class="card col" style="gap:0">
+      <div class="jq">Ce que j'attends de cette journée</div>
+      <div class="ja">Avancer sérieusement sur les maquettes, et me vider la tête avec le run du soir.</div>
+      <div class="jdiv"></div>
+      <div class="jq">Mon intention du jour</div>
+      <div class="ja">Rester focus. Éviter de papillonner. Une chose à la fois.</div>
+    </div></div>
+    <div><div class="lbl">Soir — disponible à 20h00</div><div class="card col" style="gap:0">
+      <div class="jq">Ce qui s'est bien passé</div>
+      <div class="je">À remplir ce soir…</div>
+      <div class="jdiv"></div>
+      <div class="jq">Ce que j'aurais fait différemment</div>
+      <div class="je">À remplir ce soir…</div>
+      <div class="jdiv"></div>
+      <div class="jq">Mon intention pour demain</div>
+      <div class="je">À remplir ce soir…</div>
+    </div></div>
+    <div><div class="lbl">Entrées récentes</div><div class="col" style="gap:10px">
+      <div class="idea-card"><div class="idea-tag">Samedi 25 avril</div><div class="idea-title">Journée productive, repos mérité</div><div class="idea-prev">Fini le deck. Dîner calme. Couché tôt. Intention demain : reprendre le rythme.</div></div>
+      <div class="idea-card"><div class="idea-tag">Vendredi 24 avril</div><div class="idea-title">Run difficile mais satisfaisant</div><div class="idea-prev">Jambes lourdes mais j'ai quand même fait les 8 km. Fier. Bien dormi après.</div></div>
+    </div></div>
+  </div></div>
+  <div id="espace-revue" class="sub"><div class="scroll-body" style="padding-top:10px">
+    <div><div class="lbl">Bilan semaine 17</div><div class="card">
+      <div style="display:flex;margin-bottom:4px">
+        <div class="rv-stat"><div class="rv-val">7</div><div class="rv-lbl">Tâches</div></div>
+        <div class="rv-stat"><div class="rv-val">3</div><div class="rv-lbl">Séances</div></div>
+        <div class="rv-stat"><div class="rv-val">82%</div><div class="rv-lbl">Habitudes</div></div>
+      </div>
+      <div class="sep" style="margin-bottom:8px"></div>
+      <div class="rv-row"><span class="rv-key">Idées capturées</span><span class="rv-val2">7 notes</span></div>
+      <div class="rv-row"><span class="rv-key">Sessions Focus</span><span class="rv-val2">4 × 45 min</span></div>
+      <div class="rv-row"><span class="rv-key">Journaux remplis</span><span class="rv-val2">6 / 7 jours</span></div>
+      <div class="rv-row"><span class="rv-key">Distance courue</span><span class="rv-val2">22 km</span></div>
+      <div class="rv-row"><span class="rv-key">Routine matin</span><span class="rv-val2">5 / 7 jours</span></div>
+      <div class="rv-row"><span class="rv-key">Calories moy.</span><span class="rv-val2">1 920 kcal/j</span></div>
+    </div></div>
+    <div><div class="lbl">Intentions semaine 18</div><div class="card col" style="gap:0">
+      <div class="jq">Mon focus principal</div><div class="je">À définir dimanche soir…</div>
+      <div class="jdiv"></div>
+      <div class="jq">Ce que je veux améliorer</div><div class="je">À définir dimanche soir…</div>
+      <div class="jdiv"></div>
+      <div class="jq">Objectif sport</div><div class="je">À définir dimanche soir…</div>
+    </div></div>
+    <div><div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="color:#fff;font-size:14px;font-weight:500">Objectif semaine</span><span style="color:#555;font-size:13px">71%</span></div><div class="pbar" style="height:4px"><div class="pfill" style="width:71%"></div></div></div></div>
+  </div></div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <div class="tab on" id="t-home" onclick="goTab('home')">
+    <div class="tab-ico"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M3 9l7-7 7 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    <span class="tab-lbl">Accueil</span>
+  </div>
+  <div class="tab" id="t-jour" onclick="goTab('jour')">
+    <div class="tab-ico"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="#555" stroke-width="1.5"/><path d="M7 2v4M13 2v4M3 9h14" stroke="#555" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <span class="tab-lbl">Journée</span>
+  </div>
+  <div class="tab" id="t-focus" onclick="goTab('focus')">
+    <div class="tab-ico"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="#555" stroke-width="1.5"/><circle cx="10" cy="10" r="7" stroke="#555" stroke-width="1.5" stroke-dasharray="2 3"/></svg></div>
+    <span class="tab-lbl">Focus</span>
+  </div>
+  <div class="tab" id="t-sante" onclick="goTab('sante')">
+    <div class="tab-ico"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M10 17s-7-4.35-7-9a5 5 0 0110 0" stroke="#555" stroke-width="1.5" stroke-linecap="round"/><path d="M13 8a4 4 0 010 8c-1.2 0-2.4-.5-3-1" stroke="#555" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <span class="tab-lbl">Santé</span>
+  </div>
+  <div class="tab" id="t-espace" onclick="goTab('espace')">
+    <div class="tab-ico"><svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M6 3h8a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2z" stroke="#555" stroke-width="1.5"/><path d="M7 8h6M7 12h4" stroke="#555" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+    <span class="tab-lbl">Espace</span>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const TABS=['home','jour','focus','sante','espace'];
+function goTab(n){
+  TABS.forEach(t=>{
+    const p=document.getElementById('p-'+t);
+    const tb=document.getElementById('t-'+t);
+    if(p) p.classList.toggle('active',t===n);
+    if(tb){
+      tb.classList.toggle('on',t===n);
+      const l=tb.querySelector('.tab-lbl');
+      if(l) l.style.color=t===n?'#fff':'#555';
+      tb.querySelectorAll('svg path,svg rect,svg circle,svg polyline').forEach(el=>{
+        if(el.getAttribute('stroke')) el.setAttribute('stroke',t===n?'#fff':'#555');
+      });
+    }
+  });
+}
+function switchTo(tab,sub){
+  goTab(tab);
+  setTimeout(()=>{
+    document.querySelectorAll('#p-'+tab+' .sub').forEach(s=>s.classList.remove('on'));
+    const t=document.getElementById(tab+'-'+sub);
+    if(t) t.classList.add('on');
+    document.querySelectorAll('#stabs-'+tab+' .stab').forEach((b,i)=>{
+      const map={taches:0,routine:1,habitudes:2,sport:0,nutrition:1,idees:0,journal:1,revue:2};
+      b.classList.toggle('on',i===map[sub]);
+    });
+  },50);
+}
+function showSub(page,sub,btn){
+  document.querySelectorAll('#p-'+page+' .sub').forEach(s=>s.classList.remove('on'));
+  const t=document.getElementById(page+'-'+sub);
+  if(t) t.classList.add('on');
+  btn.closest('.stabs').querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+function toggleCB(cb){
+  cb.classList.toggle('on');
+  const n=cb.closest('.task-item').querySelector('.task-name');
+  if(n) n.classList.toggle('done');
+}
+function toggleRCB(cb){
+  cb.classList.toggle('on');
+  const n=cb.closest('.r-item').querySelector('.r-name');
+  if(n) n.classList.toggle('done');
+}
+function toggleHD(d){
+  d.classList.toggle('on');
+  d.innerHTML=d.classList.contains('on')?'<svg viewBox="0 0 10 10"><path d="M2 5l2.5 2.5L8 2.5" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></svg>':'';
+}
+function filterI(btn,cat){
+  document.querySelectorAll('#espace-idees .ifb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#ilist .idea-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.c===cat)?'block':'none';
+  });
+}
+let fr=true,fs=44*60+12;
+setInterval(()=>{
+  if(!fr||fs<=0)return;
+  fs--;
+  const el=document.getElementById('ftimer');
+  if(el) el.textContent=String(Math.floor(fs/60)).padStart(2,'0')+':'+String(fs%60).padStart(2,'0');
+},1000);
+function toggleFocus(btn){fr=!fr;btn.textContent=fr?'Pause':'Reprendre';}
+function setDur(btn,m){
+  document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');fs=m*60;fr=true;
+  const el=document.getElementById('ftimer');
+  if(el) el.textContent=String(m).padStart(2,'0')+':00';
+}
+
+// ── CALENDRIER ──────────────────────────────────────────────
+const EVENTS = {
+  '2026-04-26': [{name:'Réunion équipe',time:'10:00 — 11:30',tag:'Pro'},{name:'Run — 8 km',time:'18:00',tag:'Sport'},{name:'Dîner Thomas',time:'20:30',tag:'Perso'}],
+  '2026-04-27': [{name:'Préparer slides lundi',time:'Toute la journée',tag:'Pro'}],
+  '2026-04-28': [{name:'Réunion lundi',time:'09:00 — 10:00',tag:'Pro'},{name:'Muscu Push',time:'19:00',tag:'Sport'}],
+  '2026-04-30': [{name:'Rdv comptable',time:'14:00',tag:'Pro'}],
+  '2026-05-01': [{name:'Férié',time:'Toute la journée',tag:'Perso'}],
+  '2026-05-07': [{name:'Run 10km',time:'07:30',tag:'Sport'}],
+  '2026-05-12': [{name:'Anniversaire Maman',time:'20:00',tag:'Perso'}],
+  '2026-05-15': [{name:'Muscu Legs',time:'18:30',tag:'Sport'}],
+  '2026-06-28': [{name:'Mariage Pierre & Sarah',time:'15:00',tag:'Perso'}],
+  '2026-08-10': [{name:'Stage surf Hossegor',time:'Départ',tag:'Perso'}],
+};
+
+let calYear=2026, calMonth=3, calSelected='2026-04-26'; // month is 0-indexed
+
+const MONTH_NAMES=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DAY_NAMES=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const MONTH_SHORT=['jan','fév','mar','avr','mai','jun','jul','aoû','sep','oct','nov','déc'];
+
+function renderCalendar(){
+  document.getElementById('cal-title').textContent=MONTH_NAMES[calMonth]+' '+calYear;
+  const grid=document.getElementById('cal-grid');
+  grid.innerHTML='';
+  // First day of month (0=Sun, adjust to Mon-start)
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const offset=(firstDay===0)?6:firstDay-1;
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date(2026,3,26); // fixed demo today
+
+  // Empty cells before first day
+  for(let i=0;i<offset;i++){
+    const empty=document.createElement('div');
+    grid.appendChild(empty);
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const key=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const isToday=(calYear===2026&&calMonth===3&&d===26);
+    const isSelected=(key===calSelected);
+    const hasEvent=!!EVENTS[key];
+
+    const cell=document.createElement('div');
+    cell.style.cssText='text-align:center;padding:2px 0;cursor:pointer';
+    const inner=document.createElement('div');
+    inner.style.cssText=`width:34px;height:34px;border-radius:50%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background 0.15s;${isSelected?'background:#fff;':isToday?'border:1px solid #555;':''}`;
+    const num=document.createElement('div');
+    num.textContent=d;
+    num.style.cssText=`font-size:13px;font-weight:${isToday||isSelected?'600':'400'};color:${isSelected?'#000':isToday?'#fff':'#888'};line-height:1`;
+    inner.appendChild(num);
+    if(hasEvent&&!isSelected){
+      const dot=document.createElement('div');
+      dot.style.cssText='width:4px;height:4px;border-radius:50%;background:#fff;margin-top:2px;opacity:0.6';
+      inner.appendChild(dot);
+    }
+    cell.appendChild(inner);
+    cell.onclick=(()=>{
+      const k=key;const dd=d;
+      return()=>selectDay(k,dd);
+    })();
+    grid.appendChild(cell);
+  }
+}
+
+function selectDay(key,d){
+  calSelected=key;
+  renderCalendar();
+  // Update day label
+  const dt=new Date(calYear,calMonth,d);
+  document.getElementById('cal-day-label').textContent=DAY_NAMES[dt.getDay()]+' '+d+' '+MONTH_NAMES[calMonth].toLowerCase();
+  // Update events
+  const evBox=document.getElementById('cal-events');
+  const evs=EVENTS[key];
+  if(!evs||evs.length===0){
+    evBox.innerHTML='<div style="color:#3a3a3a;font-size:13px;font-style:italic;padding:8px 0">Aucun événement ce jour</div>';
+    return;
+  }
+  evBox.innerHTML='';
+  const card=document.createElement('div');
+  card.className='card col';
+  card.style.gap='12px';
+  evs.forEach((ev,i)=>{
+    if(i>0){const s=document.createElement('div');s.className='sep';card.appendChild(s);}
+    const row=document.createElement('div');
+    row.className='row';
+    row.innerHTML=`<div class="ev-dot ${i===0?'w':'g'}"></div><div style="flex:1"><div class="ev-name">${ev.name}</div><div class="ev-time">${ev.time}</div></div><div class="ev-tag">${ev.tag}</div>`;
+    card.appendChild(row);
+  });
+  evBox.appendChild(card);
+}
+
+function prevMonth(){
+  calMonth--;
+  if(calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+function nextMonth(){
+  calMonth++;
+  if(calMonth>11){calMonth=0;calYear++;}
+  renderCalendar();
+}
+
+// Init calendar when page loads
+setTimeout(renderCalendar, 100);
+</script>
+<script>
+let scanResult=null;
+
+async function handleScan(e){
+  const file=e.target.files[0];
+  if(!file) return;
+
+  // Show preview immediately
+  const reader=new FileReader();
+  reader.onload=async(ev)=>{
+    const base64=ev.target.result;
+    document.getElementById('scan-preview').src=base64;
+    document.getElementById('scan-result').style.display='block';
+    document.getElementById('scan-loading').style.display='block';
+    document.getElementById('scan-data').style.display='none';
+    document.getElementById('scan-zone').style.display='none';
+
+    // Animate progress bar
+    let prog=0;
+    const bar=document.getElementById('scan-progress');
+    const interval=setInterval(()=>{
+      prog=Math.min(prog+(Math.random()*12),88);
+      bar.style.width=prog+'%';
+    },200);
+
+    try{
+      const imageData=base64.split(',')[1];
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:600,
+          messages:[{
+            role:'user',
+            content:[
+              {type:'image',source:{type:'base64',media_type:file.type,data:imageData}},
+              {type:'text',text:`Analyse cette photo de repas et réponds UNIQUEMENT en JSON valide, sans markdown ni backticks:
+{"dish":"nom du plat","confidence":"Estimation fiable / Estimation approximative","ingredients":"liste courte des ingrédients visibles séparés par des virgules","kcal":nombre,"protein_g":nombre,"carbs_g":nombre,"fat_g":nombre}
+
+Sois réaliste dans les estimations caloriques. Si tu ne vois pas clairement un repas, estime quand même de façon raisonnable.`}
+            ]
+          }]
+        })
+      });
+      const data=await resp.json();
+      clearInterval(interval);
+      bar.style.width='100%';
+      setTimeout(()=>showScanResult(JSON.parse(data.content[0].text)),300);
+    }catch(err){
+      clearInterval(interval);
+      // Fallback demo si erreur API
+      bar.style.width='100%';
+      setTimeout(()=>showScanResult({
+        dish:'Repas analysé',
+        confidence:'Estimation approximative',
+        ingredients:'Contenu détecté automatiquement',
+        kcal:550,protein_g:32,carbs_g:58,fat_g:18
+      }),300);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function showScanResult(r){
+  scanResult=r;
+  document.getElementById('scan-loading').style.display='none';
+  document.getElementById('scan-data').style.display='block';
+  document.getElementById('scan-dish').textContent=r.dish||'Repas détecté';
+  document.getElementById('scan-confidence').textContent=r.confidence||'';
+  document.getElementById('s-kcal').textContent=r.kcal||'—';
+  document.getElementById('s-prot').textContent=(r.protein_g||'—')+'g';
+  document.getElementById('s-gluc').textContent=(r.carbs_g||'—')+'g';
+  document.getElementById('s-lip').textContent=(r.fat_g||'—')+'g';
+  document.getElementById('scan-ingredients').textContent=r.ingredients||'';
+}
+
+function addMeal(){
+  if(!scanResult) return;
+  // Add to meal list
+  const list=document.getElementById('meal-list');
+  const placeholder=document.getElementById('diner-placeholder');
+  const newRow=document.createElement('div');
+  newRow.className='meal-row';
+  newRow.style.cssText='animation:fadeIn 0.3s ease';
+  newRow.innerHTML=`<div class="meal-dot w"></div><div style="flex:1"><div class="meal-name">${scanResult.dish}</div><div class="meal-desc">${scanResult.ingredients}</div></div><div class="meal-kcal">${scanResult.kcal} kcal</div>`;
+  if(placeholder) list.insertBefore(newRow,placeholder);
+  else list.appendChild(newRow);
+  // Update totals
+  const cur=parseInt(document.getElementById('n-kcal').textContent.replace(/\s/g,''))||1840;
+  const newKcal=cur+(scanResult.kcal||0);
+  document.getElementById('n-kcal').textContent=newKcal.toLocaleString('fr');
+  document.getElementById('nf-kcal').style.width=Math.min(Math.round(newKcal/2100*100),100)+'%';
+  const curP=parseInt(document.getElementById('n-prot').textContent)||142;
+  const newP=curP+(scanResult.protein_g||0);
+  document.getElementById('n-prot').textContent=newP+' g';
+  document.getElementById('nf-prot').style.width=Math.min(Math.round(newP/160*100),100)+'%';
+  // Hide scanner result, show scan zone again
+  resetScan();
+  // Flash the macros section
+  document.querySelector('#sante-nutrition .scroll-body').scrollTop=200;
+}
+
+function resetScan(){
+  document.getElementById('scan-result').style.display='none';
+  document.getElementById('scan-zone').style.display='block';
+  document.getElementById('scan-input').value='';
+  document.getElementById('scan-progress').style.width='0%';
+  scanResult=null;
+}
+</script>
+
+<script>
+// Update time every minute
+function updateTime() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.querySelectorAll('.st').forEach(el => el.textContent = h + ':' + m);
+}
+updateTime();
+setInterval(updateTime, 10000);
+</script>
+</body>
+</html>
